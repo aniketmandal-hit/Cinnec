@@ -7,7 +7,7 @@ import { ToastContainer } from 'react-toastify'
 
 import { AppContent } from './context/AuthContext.jsx'
 import { WebScrollIndicator } from './components/WebScrollIndicator.jsx' // 🕷️ Import the custom spiderweb scroll indicator
-import { WebCursor } from './components/webCursor.jsx'
+import { WebCursor } from './components/WebCursor.jsx'
 
 const App = () => {
   const { isLoggedin, isDarkMode } = useContext(AppContent)

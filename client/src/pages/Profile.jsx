@@ -6,7 +6,7 @@ import api from '../utils/Api.jsx';
 import { toast } from 'react-toastify';
 import SearchProfile from '../components/SearchProfile.jsx';
 import FollowersPage from '../components/Followers.jsx';
-import FollowingPage from '../components/following.jsx';
+import FollowingPage from '../components/Following.jsx';
 
 const Profile = (mediaId, mediaTitle, mediaName, mediaType) => {
   const { isDarkMode,setisDarkMode, user, isloggedin, setisLoggedin} = useContext(AppContent);

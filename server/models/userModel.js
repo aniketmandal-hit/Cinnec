@@ -6,8 +6,8 @@ const userSchema = new mongoose.Schema({
     email: {type: String, required: true, unique: true},
     password: {type: String, required: true},
     bio: {type: String, default: 'Please enter you bio here'},
-    followers: {type: mongoose.Schema.Types.ObjectId, ref:'UserId'},
-    following: {type: mongoose.Schema.Types.ObjectId, ref:'UserId'}
+    followers: [{type: mongoose.Schema.Types.ObjectId, ref:'user'}],
+    following: [{type: mongoose.Schema.Types.ObjectId, ref:'user'}]
 })
 const userModel = mongoose.models.user || mongoose.model('user', userSchema)
 export default userModel

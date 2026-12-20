@@ -5,12 +5,13 @@ import { AppContent } from '../context/AuthContext'
 import FollowingPage from '../components/following.jsx'
 import FollowersPage from '../components/Followers.jsx'
 
+
 const SearchedProfile = ({ user, onBack }) => {
     const {isDarkMode} = useContext(AppContent)
 
   const [watchlist, setWatchlist] = useState([])
   const [loading, setLoading] = useState(true)
-  const [isFollowing, setIsFollowing] = useState(false);
+  const [isFollowing, setIsFollowing] = useState();
 
   // 🎯 Fetch the watchlist items from the backend using the user's ID
   useEffect(() => {
@@ -40,14 +41,19 @@ const SearchedProfile = ({ user, onBack }) => {
   if (!user) return null;
 
  const followHandler = async () => {
+  console.log('Button clicked')
 try {
-   const data = await api.post(`/api/user/follow?targetId=${user._id}`)
+   const {data} = await api.post(`/api/user/follow?targetId=${user._id}`)
    if(data.success){
+    console.log("BACKEND RESPONSE:", data);
     toast.success(data.message)
-   setIsFollowing(!isFollowing)
-   } else toast.error(data.message)
+   setIsFollowing(data.isFollowing)
+   } else{
+    toast.error(data.message)
+  }
 } catch (error) {
   toast.error(error.message)
+  console.log(error.message)
 }
  
  }

@@ -17,7 +17,7 @@ const FollowingPage = ({ userId }) => {
     setFollowingPage(true);
 
     try {
-    
+    // const data = await api.post('/api/user/follow/')
     {data.success ? toast.success(data.message) : toast.error(data.error)}
     } catch (error) {
       toast.error(error.message)

@@ -8,6 +8,7 @@ import { ToastContainer } from 'react-toastify'
 import { AppContent } from './context/AuthContext.jsx'
 import { WebScrollIndicator } from './components/WebScrollIndicator.jsx' // 🕷️ Import the custom spiderweb scroll indicator
 import { WebCursor } from './components/WebCursor.jsx'
+import Friends from './pages/Friends.jsx'
 
 const App = () => {
   const { isLoggedin, isDarkMode } = useContext(AppContent)
@@ -32,6 +33,8 @@ const App = () => {
           <Route path="/dashboard" element={isLoggedin ? <Dashboard /> : <Navigate to="/" />} />
       
           <Route path="/profile" element={!localStorage.token ? <Profile /> : <Navigate to="/" replace/>} />
+
+          <Route path = "/friends" element={isLoggedin ? <Friends/> : <Navigate to="/" />}/>
         </Routes>
       </main>
     </div>

@@ -222,7 +222,7 @@ useEffect(() => {
             {user?.name ? user.name.charAt(0).toUpperCase() : 'E'}
           </button>
 
-          {/* 👤 DROPDOWN MENU */}
+         {/* 👤 DROPDOWN MENU */}
           {profileDropdownOpen && (
             <div className={`absolute right-0 mt-2 w-48 rounded-xl shadow-2xl border p-1 animate-fadeIn flex flex-col gap-1 backdrop-blur-md
               ${isDarkMode ? 'bg-zinc-900/95 border-zinc-850' : 'bg-white/95 border-slate-200'}`}
@@ -233,6 +233,20 @@ useEffect(() => {
                   ${isDarkMode ? 'hover:bg-zinc-800 text-zinc-200' : 'hover:bg-slate-100 text-zinc-700'}`}
               >
                 👤 View Profile
+              </button>
+              <button 
+                onClick={() => { navigate('/friends'); setProfileDropdownOpen(false); }}
+                className={`w-full text-left px-4 py-2.5 text-xs font-bold rounded-lg transition-colors cursor-pointer
+                  ${isDarkMode ? 'hover:bg-zinc-800 text-zinc-200' : 'hover:bg-slate-100 text-zinc-700'}`}
+              >
+                👥 Friends
+              </button>
+              <button 
+                onClick={() => { navigate('/reviews'); setProfileDropdownOpen(false); }}
+                className={`w-full text-left px-4 py-2.5 text-xs font-bold rounded-lg transition-colors cursor-pointer
+                  ${isDarkMode ? 'hover:bg-zinc-800 text-zinc-200' : 'hover:bg-slate-100 text-zinc-700'}`}
+              >
+                ✍️ Reviews
               </button>
               <button 
                 onClick={()=>{setisDarkMode(!isDarkMode)}}

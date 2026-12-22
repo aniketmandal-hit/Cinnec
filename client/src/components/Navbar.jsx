@@ -21,7 +21,7 @@ const Navbar = () => {
       <h1 className='hidden sm:block text-xl font-bold tracking-tight text-red-600 drop-shadow-[0_1px_1px_rgba(239,68,68,0.2)]'>
         Welcome,{' '}
         <span className={`transition-colors duration-300 ${isDarkMode ? 'text-slate-50' : 'text-neutral-900'}`}>
-          Aniket!
+          User!
         </span>
       </h1>
 

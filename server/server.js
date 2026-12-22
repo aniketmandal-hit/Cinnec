@@ -6,6 +6,7 @@ import cors from 'cors'
 import {authRoute} from './routes/authRoutes.js'
 import {userRoute} from './routes/userRoutes.js'
 import {watchlistRoute} from './routes/watchlistRoutes.js'
+import { reviewRoute } from './routes/reviewRoutes.js';
 
 
 dotenv.config()
@@ -24,6 +25,7 @@ const PORT = process.env.PORT || 5000
 app.use('/api/auth', authRoute)
 app.use('/api/user', userRoute)
 app.use('/api/watchlist', watchlistRoute)
+app.use('/api/review', reviewRoute)
 
 
 app.get('/', (req, res)=>{

@@ -5,6 +5,7 @@ import tmdb, { tmdbEndpoints } from '../utils/Tmdb.jsx';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import api from '../utils/Api.jsx';
+import Review from '../components/Review.jsx';
 
 const Dashboard = () => {
     axios.defaults.withCredentials = true
@@ -28,6 +29,7 @@ const Dashboard = () => {
   const [modalLoading, setModalLoading] = useState(false);
   const [movieDetails, setMovieDetails] = useState(null); // Holds runtime, genres, etc.
 
+  const [showReviews, setshowReviews] = useState(false)
   // Fetch initial trending content
   useEffect(() => {
     const fetchDashboardContent = async () => {
@@ -206,6 +208,7 @@ useEffect(() => {
 
   // Use search array or your blended master list array
   const displayedItems = isSearching ? searchResults : combinedMedia;
+
 
   return (
     <div className={`w-full min-h-screen pb-24 flex flex-col m-0 p-0 relative transition-colors duration-300
@@ -420,7 +423,15 @@ useEffect(() => {
 
         <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-dashed border-zinc-800/10 dark:border-zinc-700/30 bg-inherit mt-auto">
           <button onClick={() => {addWatchlistHandler()}} className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow-lg active:scale-95 cursor-pointer text-center">➕ Add to Watchlist</button>
-          <button onClick={() => console.log("Review popup launcher initiated")} className={`flex-1 py-2.5 border text-xs font-bold rounded-xl transition-all active:scale-95 cursor-pointer text-center ${isDarkMode ? 'bg-zinc-800/50 border-zinc-700 hover:bg-zinc-800 text-white' : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-zinc-800'}`}>✍️ Write Review</button>
+          <button onClick={() =>{setshowReviews(true)}} className={`flex-1 py-2.5 border text-xs font-bold rounded-xl transition-all active:scale-95 cursor-pointer text-center ${isDarkMode ? 'bg-zinc-800/50 border-zinc-700 hover:bg-zinc-800 text-white' : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-zinc-800'}`}>✍️ Write Review</button>
+            {showReviews && 
+             <Review
+             mediaId = {selectedMovie.id || selectedMovie._id}
+             mediaTitle = {selectedMovie.title || selectedMovie.name}
+             posterPath = {selectedMovie.poster_path}
+             onClose= {()=>{setshowReviews(false)}}
+             />
+              }
         </div>
       </div>
 

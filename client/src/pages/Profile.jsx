@@ -198,7 +198,7 @@ const Profile = (mediaId, mediaTitle, mediaName, mediaType) => {
     📊 Dashboard
   </button>
   <button 
-    onClick={() => { navigate('/profile'); setProfileDropdownOpen(false); }}
+    onClick={() => { navigate('/friends'); setProfileDropdownOpen(false); }}
     className={`w-full text-left px-4 py-2.5 text-xs font-bold rounded-lg transition-colors cursor-pointer
       ${isDarkMode ? 'hover:bg-zinc-800 text-zinc-200' : 'hover:bg-slate-100 text-zinc-700'}`}
   >

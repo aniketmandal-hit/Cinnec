@@ -3,6 +3,7 @@ import { AppContent } from '../context/AuthContext.jsx'
 import api from '../utils/Api.jsx'
 import { useNavigate } from 'react-router-dom'
 import SearchedProfile from './SearchedUserProfile'
+import PagesButton from '../components/PagesButton.jsx'
 
 const Friends = () => {
   const { isDarkMode } = useContext(AppContent)
@@ -80,6 +81,8 @@ const Friends = () => {
             >
               ← Back
             </button>
+
+                  <PagesButton/>
 
             <div>
               <h1 className={`text-2xl font-black tracking-tight ${isDarkMode ? 'text-white' : 'text-black'}`}>

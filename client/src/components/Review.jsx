@@ -1,9 +1,82 @@
-import React, { useContext } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AppContent } from '../context/AuthContext'
+import api from '../utils/Api'
+import { toast } from 'react-toastify'
+import PagesButton from './PagesButton'
 
-const Review = ({ onClose }) => {
-  const { isDarkMode } = useContext(AppContent)
+const Review = ({ onClose, mediaId, mediaTitle, posterPath }) => {
+  const { isDarkMode, user } = useContext(AppContent)
+  const [rating, setRating] = useState(0)
+  const [comment, setComment] = useState("")
+  const [reviews, setReviews] = useState([])
+
+  const webBg = isDarkMode
+    ? {
+        backgroundImage: `radial-gradient(circle at center, rgba(220,38,38,0.35) 0%, rgba(0,0,0,0.9) 70%),
+          repeating-conic-gradient(from 0deg, rgba(220,38,38,0.55) 0deg 2deg, transparent 2deg 30deg),
+          repeating-radial-gradient(circle at center, rgba(220,38,38,0.45) 0px 1px, transparent 1px 7px)`,
+      }
+    : {
+        backgroundImage: `radial-gradient(circle at center, rgba(220,38,38,0.22) 0%, rgba(255,255,255,0.95) 75%),
+          repeating-conic-gradient(from 0deg, rgba(220,38,38,0.45) 0deg 2deg, transparent 2deg 30deg),
+          repeating-radial-gradient(circle at center, rgba(220,38,38,0.35) 0px 1px, transparent 1px 7px)`,
+      }
+
+
+       const showReview = async () => {
+        try {
+            const {data} = await api.get(`/api/review/reviews?mediaId=${mediaId}`)
+            if(data.success) {
+            console.log('success', data);
+             setReviews(data.reviews);
+            }
+              else console.log(data.message)
+          }
+         catch (error) {
+          console.log(error.message)
+        }
+      }
+
+
+      const onSubmitHandler = async () => {
+        if (rating === 0 || !comment.trim()){
+          toast.error("Add rating or comment on the selected movie")
+          return
+        }
+        try {
+        const {data} = await api.post(`/api/review/add-review`, {mediaId, mediaTitle, rating, comment, posterPath});
+        if(data.success){
+          toast.success("Review added")
+          setComment('')
+          setRating(0)
+          await showReview()
+        }
+          else toast.error(data.message)
+          
+
+        } catch (error) {
+            console.log(error.message)
+
+        }
+      }
+      const onDeleteHandler = async (reviewId) => {
+        try {
+          const {data} = await api.post(`/api/review/dlt-review`, {reviewId});
+          if(data.success){
+            toast.success("Review deleted")
+            await showReview()
+          } else console.log(data.message)
+        } catch (error) {
+          console.log(error.message)
+        }
+      }
+
+      useEffect(() => {
+       
+       if(mediaId) showReview()
+      }, [mediaId])
+      
 
   return createPortal(
     <div
@@ -26,6 +99,8 @@ const Review = ({ onClose }) => {
           </button>
         </div>
 
+        <PagesButton/>
+
         {/* Write a Review Form */}
         <div
           className={`p-5 rounded-2xl border transition-all duration-300
@@ -45,23 +120,33 @@ const Review = ({ onClose }) => {
               Rating
             </label>
             <div className="flex items-center gap-2">
-              {[1, 2, 3, 4, 5].map((num) => (
-                <button
-                  key={num}
-                  type="button"
-                  className={`w-9 h-9 rounded-xl text-xs font-black border transition-all active:scale-95 cursor-pointer
-                    ${isDarkMode
-                      ? 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-red-600/40'
-                      : 'bg-white border-slate-300 text-slate-600 hover:border-red-400'}`}
-                >
-                  {num}
-                </button>
-              ))}
+              {[1, 2, 3, 4, 5].map((num) => {
+                const active = num <= rating
+                return (
+                  <button
+                    key={num}
+                    type="button"
+                    onClick={() => setRating(num)}
+                    style={active ? webBg : undefined}
+                    className={`w-10 h-10 rounded-xl text-xs font-black border transition-all duration-300 active:scale-95 cursor-pointer
+                      ${active
+                        ? isDarkMode
+                          ? 'border-red-600 text-white shadow-[0_0_12px_rgba(220,38,38,0.45)]'
+                          : 'border-red-600 text-red-700 shadow-[0_0_12px_rgba(220,38,38,0.25)]'
+                        : isDarkMode
+                          ? 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-red-600/40'
+                          : 'bg-white border-slate-300 text-slate-600 hover:border-red-400'}`}
+                  >
+                    {num}
+                  </button>
+                )
+              })}
             </div>
           </div>
 
           <div className="mb-4">
             <label
+            
               className={`block text-[10px] font-bold uppercase tracking-wider mb-2
                 ${isDarkMode ? 'text-zinc-500' : 'text-slate-500'}`}
             >
@@ -70,6 +155,8 @@ const Review = ({ onClose }) => {
             <textarea
               rows={4}
               placeholder="Share what you liked or didn't like..."
+              value={comment}
+              onChange={(e)=>{setComment(e.target.value)}}
               className={`w-full p-3 rounded-xl border text-xs outline-none resize-none transition-all
                 ${isDarkMode
                   ? 'bg-zinc-900 border-zinc-800 text-white placeholder-zinc-600 focus:border-red-600/60'
@@ -78,6 +165,7 @@ const Review = ({ onClose }) => {
           </div>
 
           <button
+          onClick={()=>{onSubmitHandler()}}
             type="button"
             className="w-full px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-red-600 hover:bg-red-700 text-white transition-all active:scale-95 cursor-pointer shadow-md shadow-red-600/10"
           >
@@ -86,8 +174,11 @@ const Review = ({ onClose }) => {
         </div>
 
         {/* Reviews List */}
-        <div className="flex flex-col gap-3">
-          <div
+       
+        <div  className="flex flex-col gap-3">
+           {reviews.map((e) => (  
+          <div 
+          key={e._id}
             className={`group relative p-4 rounded-xl border transition-all duration-300 flex flex-col gap-3
               ${isDarkMode
                 ? 'bg-zinc-950 border-red-950/60 hover:border-red-600/40 shadow-sm shadow-black'
@@ -96,12 +187,25 @@ const Review = ({ onClose }) => {
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <h4 className={`text-sm font-bold truncate ${isDarkMode ? 'text-white' : 'text-black'}`}>
-                  Movie Title
-                </h4>
-                <p className={`text-[10px] font-bold uppercase tracking-wider ${isDarkMode ? 'text-zinc-500' : 'text-slate-500'}`}>
-                  @username
+                  {e.mediaTitle}
+                </h4> 
+
+                <div className='flex gap-3'>   
+
+                <p className={`text-[10px] font-extrabold uppercase mt-0.5 tracking-wider ${isDarkMode ? 'text-zinc-400' : 'text-slate-500'}`}>
+                  {`@${e.user?.username}`}
+                </p>      
+
+                <p
+                className={`text-[10px] font-bold uppercase tracking-wider mt-0.5
+                 ${isDarkMode ? 'text-zinc-500' : 'text-slate-500'}`}
+                  >
+                {new Date(e.createdAt).toLocaleDateString()}
                 </p>
-              </div>
+
+                </div>
+
+                </div>
 
               <span
                 className={`px-2 py-0.5 rounded-md border text-[10px] font-black uppercase tracking-wider shrink-0
@@ -109,26 +213,30 @@ const Review = ({ onClose }) => {
                     ? 'bg-zinc-900 text-red-400 border-red-950/60'
                     : 'bg-red-50 text-red-600 border-red-200'}`}
               >
-                ★ 5/5
+                {`★${e.rating}/5`}
               </span>
             </div>
 
             <p className={`text-xs leading-relaxed ${isDarkMode ? 'text-zinc-400' : 'text-slate-600'}`}>
-              Review comment goes here...
+              {e.comment}
             </p>
 
-            <div className="flex justify-end">
-              <button
-                type="button"
-                className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase border transition-all active:scale-95 cursor-pointer
-                  ${isDarkMode
-                    ? 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border-zinc-700'
-                    : 'bg-white hover:bg-slate-200 text-slate-700 border-slate-300'}`}
-              >
-                Delete
-              </button>
-            </div>
+            {e.user?._id === user?._id && (
+        <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={() => onDeleteHandler(e._id)}
+          className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase border transition-all active:scale-95 cursor-pointer
+            ${isDarkMode
+              ? 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border-zinc-700'
+             : 'bg-white hover:bg-slate-200 text-slate-700 border-slate-300'}`}
+       >
+          Delete
+         </button>
+        </div>
+              )}
           </div>
+          ))}
         </div>
       </div>
     </div>,

@@ -4,6 +4,7 @@ import { toast } from 'react-toastify'
 import { AppContent } from '../context/AuthContext'
 import FollowingPage from '../components/Following.jsx'
 import FollowersPage from '../components/Followers.jsx'
+import PagesButton from '../components/PagesButton.jsx'
 
 const SearchedProfile = ({ user, onBack }) => {
   const { isDarkMode } = useContext(AppContent)
@@ -88,6 +89,8 @@ const SearchedProfile = ({ user, onBack }) => {
           ✕ Close Profile
         </button>
       </div>
+
+              <PagesButton/>
 
       {/* 2. Profile Details Grid */}
       <div className="max-w-6xl mx-auto space-y-6 mt-6">

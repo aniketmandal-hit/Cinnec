@@ -13,7 +13,6 @@ const Followers = () => {
     const load = async () => {
       try {
         const { data } = await api.get('/api/user/pending-followers')
-        console.log('PENDING RESPONSE:', data)
         if (data.success) {
           setCount(data.followersCount)
           setPending(data.pending)

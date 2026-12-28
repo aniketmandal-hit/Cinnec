@@ -33,7 +33,7 @@ const App = () => {
           {/* 🎬 Protected Dashboard Route */}
           <Route path="/dashboard" element={isLoggedin ? <Dashboard /> : <Navigate to="/" />} />
       
-          <Route path="/profile" element={!localStorage.token ? <Profile /> : <Navigate to="/" replace/>} />
+          <Route path="/profile" element={isLoggedin ? <Profile /> : <Navigate to="/" replace/>} />
 
           <Route path = "/friends" element={isLoggedin ? <Friends/> : <Navigate to="/" />}/>
 

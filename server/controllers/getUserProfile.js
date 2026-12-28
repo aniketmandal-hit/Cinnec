@@ -1,7 +1,7 @@
 import userModel from "../models/userModel.js";
 export const getUserProfile = async (req, res) => {
   try {
-    const user = await userModel.findById(req.params.id).select("-password");
+    const user = await userModel.findById(req.params.id).select("-password -email");
     if (!user) {
       return res.json({ success: false, message: "User not found" });
     }

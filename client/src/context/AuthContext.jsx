@@ -5,7 +5,6 @@ import { createContext } from 'react'
   import api from '../utils/Api.jsx';
 import axios from 'axios';
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 export const AppContent = createContext()
     axios.defaults.withCredentials = true

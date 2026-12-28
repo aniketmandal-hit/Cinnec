@@ -22,6 +22,7 @@ export const AppContext = (props) => {
           const {data} = await api.post('/api/auth/register',{name, username, email, password})
           if(data.success){
             toast.success(data.message)
+             localStorage.setItem("token", data.token);
             setisLoggedin(true)
             await getUserData();
             setloginPopUp(false);
@@ -40,6 +41,7 @@ export const AppContext = (props) => {
 
           if(data.success){
             toast.success(data.message)
+             localStorage.setItem("token", data.token);
             getUserData()
             setisLoggedin(true)
             setloginPopUp(false)

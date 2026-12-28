@@ -42,7 +42,7 @@ export const register = async (req, res) => {
             sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
         });
-        return res.json({ success: true, message: 'Registration successful' })
+        return res.json({ success: true,token, message: 'Registration successful' })
 
     } catch (error) {
         return res.json({ success: false, message: error.message })
@@ -78,7 +78,7 @@ export const login = async (req, res) => {
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
 
-        return res.json({ success: true, message: 'Logged in successfully' })
+        return res.json({ success: true,token, message: 'Logged in successfully' })
 
     } catch (error) {
         return res.json({ success: false, message: error.message })

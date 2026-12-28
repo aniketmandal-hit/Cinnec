@@ -15,6 +15,7 @@ const PagesButton = () => {
               const {data} = await api.post('/api/auth/logout')
         if(data.success){
           toast.success(data.message) 
+          localStorage.removeItem("token");
           setisLoggedin(false);
           navigate('/');
         } else { toast.error(data.message)

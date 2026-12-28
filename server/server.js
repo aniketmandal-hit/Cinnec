@@ -17,7 +17,7 @@ app.use(express.json())
 app.use(cookieParser());
 app.use(cors({
     origin: ['http://localhost:5173',
-    "https://cinnect-fc7x9t6eq-aniket-aec1.vercel.app",
+    "https://cinnect-ten.vercel.app",
     ],credentials: true
 }))
 

@@ -4,7 +4,7 @@ import axios from 'axios';
 const TMDB_BEARER_TOKEN = import.meta.env.VITE_TMDB_BEARER_TOKEN;
 
 const tmdb = axios.create({
-  baseURL: 'https://api.themoviedb.org/3',
+  baseURL: 'https://api.tmdb.org/3',
   withCredentials: false,
   headers: {
     accept: 'application/json',

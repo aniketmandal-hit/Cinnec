@@ -2,8 +2,6 @@ import React, { useState, useEffect, useContext } from 'react'
 import api from '../utils/Api.jsx'
 import { toast } from 'react-toastify'
 import { AppContent } from '../context/AuthContext'
-import FollowingPage from '../components/Following.jsx'
-import FollowersPage from '../components/Followers.jsx'
 import PagesButton from '../components/PagesButton.jsx'
 import MovieModal from '../components/MovieModal.jsx'
 

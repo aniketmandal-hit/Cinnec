@@ -120,9 +120,42 @@ const Friends = () => {
           </h3>
 
           {loading ? (
-            <p className={`text-xs text-center py-8 font-medium ${isDarkMode ? 'text-zinc-500' : 'text-slate-500'}`}>
-              Loading friends...
-            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[1, 2, 3, 4, 5, 6].map((n) => (
+                <div
+                  key={n}
+                  className={`p-4 rounded-xl border flex flex-col justify-between gap-4 animate-pulse
+                    ${isDarkMode
+                      ? 'bg-zinc-950 border-red-950/60'
+                      : 'bg-slate-50 border-slate-200'}`}
+                >
+                  {/* Avatar + Name/Username + Friend Badge */}
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`w-12 h-12 rounded-full shrink-0
+                        ${isDarkMode ? 'bg-zinc-800' : 'bg-slate-300'}`}
+                    />
+                    <div className="flex-1 flex flex-col gap-2 min-w-0">
+                      <div className={`h-3.5 w-2/3 rounded-md ${isDarkMode ? 'bg-zinc-800' : 'bg-slate-300'}`} />
+                      <div className={`h-2.5 w-1/2 rounded-md ${isDarkMode ? 'bg-zinc-900' : 'bg-slate-200'}`} />
+                    </div>
+                    <div className={`h-5 w-14 rounded-md shrink-0 ${isDarkMode ? 'bg-zinc-800' : 'bg-slate-300'}`} />
+                  </div>
+
+                  {/* Bio lines */}
+                  <div className="flex flex-col gap-1.5">
+                    <div className={`h-3 w-full rounded-md ${isDarkMode ? 'bg-zinc-900' : 'bg-slate-200'}`} />
+                    <div className={`h-3 w-4/5 rounded-md ${isDarkMode ? 'bg-zinc-900' : 'bg-slate-200'}`} />
+                  </div>
+
+                  {/* Buttons */}
+                  <div className="flex items-center gap-2">
+                    <div className={`flex-1 h-8 rounded-xl ${isDarkMode ? 'bg-zinc-800' : 'bg-slate-300'}`} />
+                    <div className={`w-20 h-8 rounded-xl ${isDarkMode ? 'bg-zinc-900' : 'bg-slate-200'}`} />
+                  </div>
+                </div>
+              ))}
+            </div>
           ) : filteredFriends.length === 0 ? (
             <p className={`text-xs text-center py-8 font-medium ${isDarkMode ? 'text-zinc-600' : 'text-slate-400'}`}>
               {friends.length === 0

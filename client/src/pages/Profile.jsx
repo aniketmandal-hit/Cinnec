@@ -17,11 +17,10 @@ const Profile = (mediaId, mediaTitle, mediaName, mediaType) => {
   const navigate = useNavigate();
 
   // Interactive UI States
-  const [isFollowing, setIsFollowing] = useState(false);
+ 
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [activeTab, setActiveTab] = useState('all');
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
-  const [profileButton, setprofileButton] = useState(false);
   const [loading, setLoading] = useState(true);
   const [selectedMovie, setSelectedMovie] = useState(null); // Triggers MovieModal
 
@@ -62,17 +61,6 @@ const Profile = (mediaId, mediaTitle, mediaName, mediaType) => {
     fetchProfileContent();
   }, [navigate]);
 
-  if (loading) {
-    return (
-      <div
-        className={`w-full min-h-screen flex flex-col items-center justify-center font-bold
-        ${isDarkMode ? 'bg-zinc-950 text-white' : 'bg-slate-50 text-zinc-900'}`}
-      >
-        <span className="text-red-600 text-2xl font-black tracking-widest animate-pulse">CINNECT</span>
-        <p className="text-xs opacity-50 mt-1">Streaming watchlists...</p>
-      </div>
-    );
-  }
 
   const statusOptions = ['Plan to Watch', 'Watching', 'Completed', 'Dropped', 'On Hold'];
 
@@ -97,10 +85,7 @@ const Profile = (mediaId, mediaTitle, mediaName, mediaType) => {
     }
   };
 
-  const handleLogout = () => {
-    setisLoggedin(false);
-    navigate('/');
-  };
+ 
 
   const updateDetails = async () => {
     try {
@@ -207,7 +192,7 @@ const Profile = (mediaId, mediaTitle, mediaName, mediaType) => {
                 ) : (
                   <h1 className="text-xl font-black tracking-tight">{profileName}</h1>
                 )}
-                <p className="text-[9px] font-black text-red-500 tracking-wider uppercase mt-0.5">@{user.username}</p>
+                <p className="text-[9px] font-black text-red-500 tracking-wider uppercase mt-0.5">@{user?.username}</p>
               </div>
             </div>
 
@@ -281,7 +266,26 @@ const Profile = (mediaId, mediaTitle, mediaName, mediaType) => {
         </div>
 
         {/* WATCHLIST SMALL GRID DECK */}
-        {filteredItems.length > 0 ? (
+        {loading ? (
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-4">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <div
+                key={n}
+                className={`rounded-xl overflow-hidden border flex flex-col animate-pulse
+                  ${isDarkMode ? 'bg-zinc-900/50 border-zinc-800/60' : 'bg-white border-slate-200'}`}
+              >
+                {/* Poster skeleton */}
+                <div className={`aspect-2/3 w-full ${isDarkMode ? 'bg-zinc-800' : 'bg-slate-200'}`} />
+
+                {/* Title + status button skeleton */}
+                <div className="p-2 flex flex-col gap-1.5">
+                  <div className={`h-3 w-3/4 rounded ${isDarkMode ? 'bg-zinc-800' : 'bg-slate-300'}`} />
+                  <div className={`h-5 w-full rounded-md ${isDarkMode ? 'bg-zinc-800' : 'bg-slate-200'}`} />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filteredItems.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-4">
             {filteredItems.map((item) => (
               <div

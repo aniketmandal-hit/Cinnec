@@ -9,6 +9,7 @@ const MyReviews = () => {
   const { isDarkMode } = useContext(AppContent)
   const navigate = useNavigate()
   const [reviews, setReviews] = useState([])
+  const [loading, setLoading] = useState(true)
 
   const webBg = isDarkMode
     ? {
@@ -32,7 +33,7 @@ const MyReviews = () => {
       }
     } catch (error) {
       console.log(error.message)
-    }
+    } finally {setLoading(false)}
   }
 
   const onDeleteHandler = async (reviewId) => {
@@ -46,12 +47,14 @@ const MyReviews = () => {
       }
     } catch (error) {
       console.log(error.message)
-    }
+    } 
   }
 
   useEffect(() => {
     fetchMyReviews()
   }, [])
+
+
 
   return (
     <div
@@ -112,7 +115,47 @@ const MyReviews = () => {
         </div>
 
         {/* Reviews Grid / List or Empty State */}
-        {reviews.length > 0 ? (
+        {loading ? (
+          <div className="flex flex-col gap-4">
+            {[1, 2, 3].map((n) => (
+              <div
+                key={n}
+                className={`p-4 rounded-2xl border flex flex-col sm:flex-row gap-4 animate-pulse
+                  ${isDarkMode
+                    ? 'bg-zinc-950 border-red-950/60'
+                    : 'bg-slate-50 border-slate-200'}`}
+              >
+                {/* Poster skeleton */}
+                <div
+                  className={`w-full sm:w-28 h-44 sm:h-40 rounded-xl shrink-0
+                    ${isDarkMode ? 'bg-zinc-900' : 'bg-slate-200'}`}
+                />
+
+                {/* Content skeleton */}
+                <div className="flex-1 flex flex-col justify-between gap-3 py-1">
+                  <div className="flex flex-col gap-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex-1 flex flex-col gap-2">
+                        <div className={`h-4 w-2/3 rounded-md ${isDarkMode ? 'bg-zinc-800' : 'bg-slate-300'}`} />
+                        <div className={`h-2.5 w-24 rounded-md ${isDarkMode ? 'bg-zinc-900' : 'bg-slate-200'}`} />
+                      </div>
+                      <div className={`h-7 w-14 rounded-xl shrink-0 ${isDarkMode ? 'bg-zinc-800' : 'bg-slate-300'}`} />
+                    </div>
+
+                    <div className="flex flex-col gap-1.5 mt-1">
+                      <div className={`h-3 w-full rounded-md ${isDarkMode ? 'bg-zinc-900' : 'bg-slate-200'}`} />
+                      <div className={`h-3 w-5/6 rounded-md ${isDarkMode ? 'bg-zinc-900' : 'bg-slate-200'}`} />
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end pt-2">
+                    <div className={`h-7 w-20 rounded-xl ${isDarkMode ? 'bg-zinc-800' : 'bg-slate-300'}`} />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : reviews.length > 0 ? (
           <div className="flex flex-col gap-4">
             {reviews.map((e) => (
               <div

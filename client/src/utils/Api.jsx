@@ -1,7 +1,7 @@
 import axios from "axios"
 
 const api = axios.create({
-  baseURL: "https://cinnect-backend-avx8.onrender.com",
+  baseURL: "https://cinnec.onrender.com",
   withCredentials: true,
 });
 

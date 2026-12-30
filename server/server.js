@@ -9,6 +9,7 @@ import {authRoute} from './routes/authRoutes.js'
 import {userRoute} from './routes/userRoutes.js'
 import {watchlistRoute} from './routes/watchlistRoutes.js'
 import { reviewRoute } from './routes/reviewRoutes.js';
+import { tmdbRoute } from './routes/tmdbRoutes.js'
 
 dotenv.config()
 const app = express()
@@ -59,6 +60,7 @@ app.use('/api/auth', authRoute)
 app.use('/api/user', userRoute)
 app.use('/api/watchlist', watchlistRoute)
 app.use('/api/review', reviewRoute)
+app.use('/api/tmdb', tmdbRoute)
 
 app.get('/', (req, res)=>{
     res.send('hello world')

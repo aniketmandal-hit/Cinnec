@@ -1,14 +1,12 @@
 import React, { useEffect, useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppContent } from '../context/AuthContext.jsx';
-import tmdb, { tmdbEndpoints } from '../utils/Tmdb.jsx';
-import axios from 'axios';
+import api from '../utils/Api.jsx';
 import PagesButton from '../components/PagesButton.jsx';
 import MovieModal from '../components/MovieModal.jsx';
 
 const Dashboard = () => {
-  axios.defaults.withCredentials = true;
-  const { isDarkMode, setisDarkMode, user, setuser, setisLoggedin } = useContext(AppContent);
+  const { isDarkMode, user } = useContext(AppContent);
   const navigate = useNavigate();
 
   // Core Data States
@@ -27,32 +25,24 @@ const Dashboard = () => {
   const [modalLoading, setModalLoading] = useState(false);
   const [movieDetails, setMovieDetails] = useState(null);
 
-  // Fetch initial trending content
+  // Fetch initial trending content from backend proxy
   useEffect(() => {
     const fetchDashboardContent = async () => {
       try {
         setLoading(true);
         setApiError(null);
 
-        const [movieRes, animeRes] = await Promise.all([
-          tmdb.get(tmdbEndpoints.trendingMovies),
-          tmdb.get(tmdbEndpoints.animeSeries),
-        ]);
+        const { data } = await api.get('/api/tmdb/trending');
+        const movieResults = data.results || [];
 
-        const movieResults = movieRes.data.results || [];
-        const animeResults = animeRes.data.results || [];
-
-        const blended = [...movieResults, ...animeResults];
-        const shuffled = blended.sort(() => 0.5 - Math.random());
-
-        setCombinedMedia(shuffled);
+        setCombinedMedia(movieResults);
 
         if (movieResults.length > 0) {
           setFeaturedMovie(movieResults[0]);
         }
       } catch (error) {
-        console.error('TMDB Multi-Stream connection failed:', error);
-        setApiError(error.response?.data?.status_message || error.message);
+        console.error('TMDB Proxy connection failed:', error);
+        setApiError(error.response?.data?.message || error.message);
       } finally {
         setLoading(false);
       }
@@ -65,49 +55,10 @@ const Dashboard = () => {
       if (searchQuery.trim().length > 0) {
         setIsSearching(true);
         try {
-          const cleanQuery = searchQuery.toLowerCase().trim();
-
-          const genres = {
-            action: '28',
-            comedy: '35',
-            horror: '27',
-            romance: '10749',
-            scifi: '878',
-            'sci-fi': '878',
-            animation: '16',
-            drama: '18',
-            'rom com': '10749',
-            romcom: '10749',
-          };
-
-          if (!genres[cleanQuery]) {
-            const { data } = await tmdb.get('/search/multi', {
-              params: { query: searchQuery },
-            });
-            setSearchResults(data.results || []);
-          } else {
-            const genreId = genres[cleanQuery];
-
-            const [movieRes, tvRes] = await Promise.all([
-              tmdb.get('/discover/movie', {
-                params: {
-                  with_genres: genreId,
-                  with_original_language: 'en|ja',
-                },
-              }),
-              tmdb.get('/discover/tv', {
-                params: {
-                  with_genres: genreId,
-                  with_original_language: 'ko|ja',
-                },
-              }),
-            ]);
-
-            const movies = movieRes.data.results || [];
-            const shows = tvRes.data.results || [];
-
-            setSearchResults([...movies, ...shows]);
-          }
+          const { data } = await api.get('/api/tmdb/search', {
+            params: { query: searchQuery.trim() },
+          });
+          setSearchResults(data.results || []);
         } catch (error) {
           console.error('Search failure:', error.message);
         }
@@ -126,10 +77,12 @@ const Dashboard = () => {
     setModalLoading(true);
     try {
       const isMovie = item.title !== undefined;
-      const endpointPath = isMovie ? `/movie/${item.id}` : `/tv/${item.id}`;
+      const endpointPath = isMovie
+        ? `/api/tmdb/movie/${item.id}`
+        : `/api/tmdb/tv/${item.id}`;
 
-      const { data } = await tmdb.get(endpointPath);
-      setMovieDetails(data);
+      const { data } = await api.get(endpointPath);
+      setMovieDetails(data.data);
     } catch (err) {
       console.error('Failed to fetch extended specs:', err);
     } finally {

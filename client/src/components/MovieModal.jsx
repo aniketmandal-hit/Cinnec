@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { AppContent } from '../context/AuthContext.jsx';
 import api from '../utils/Api.jsx';
-import tmdb from '../utils/Tmdb.jsx';
 import { toast } from 'react-toastify';
 import Review from './Review.jsx';
 
@@ -19,7 +18,7 @@ const MovieModal = ({ selectedMovie, movieDetails, onClose }) => {
     selectedMovie?.mediaName;
   const posterPath = selectedMovie?.poster_path || selectedMovie?.posterPath;
 
-  // Use movieDetails from Dashboard if passed; otherwise use what we fetch from TMDB
+  // Use movieDetails from Dashboard if passed; otherwise use what we fetch from backend proxy
   const details = movieDetails || fetchedDetails;
 
   useEffect(() => {
@@ -35,15 +34,15 @@ const MovieModal = ({ selectedMovie, movieDetails, onClose }) => {
           selectedMovie.mediaType === 'J-drama' ||
           (!selectedMovie.title && !selectedMovie.mediaTitle && (selectedMovie.name || selectedMovie.mediaName));
 
-        const primaryPath = isTv ? `/tv/${mediaId}` : `/movie/${mediaId}`;
-        const fallbackPath = isTv ? `/movie/${mediaId}` : `/tv/${mediaId}`;
+        const primaryPath = isTv ? `/api/tmdb/tv/${mediaId}` : `/api/tmdb/movie/${mediaId}`;
+        const fallbackPath = isTv ? `/api/tmdb/movie/${mediaId}` : `/api/tmdb/tv/${mediaId}`;
 
         try {
-          const { data } = await tmdb.get(primaryPath);
-          setFetchedDetails(data);
+          const { data } = await api.get(primaryPath);
+          setFetchedDetails(data.data);
         } catch {
-          const { data } = await tmdb.get(fallbackPath);
-          setFetchedDetails(data);
+          const { data } = await api.get(fallbackPath);
+          setFetchedDetails(data.data);
         }
       } catch (err) {
         console.error('Failed to fetch TMDB details:', err);

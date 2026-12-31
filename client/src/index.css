@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;750;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @layer base {
@@ -7,16 +7,15 @@
   }
 }
 
-
-/* Completely hide the ugly default scrollbar across the app */
+/* Completely hide the default scrollbar across the app */
 ::-webkit-scrollbar {
   display: none;
 }
+
 * {
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE/Edge */
 }
-
 
 /* 🕷️ High-Performance Native Custom Cursor Setup */
 @media (min-width: 768px) {
@@ -26,7 +25,7 @@
   }
 }
 
-/* Keep these click animations active */
+/* Click animations */
 .animate-webBlast {
   transform-origin: center;
   animation: webFade 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
@@ -52,7 +51,40 @@
   100% { transform: scale(1.3); }
 }
 
-/* 🎯 The Zero-Code Fix: Instantly kills the profile scrollbar without touching React files */
-body:has(.fixed.inset-0) {
+/* Modal scroll-lock without freezing pages that use fixed decorative backgrounds */
+body:has(.fixed.inset-0:not(.pointer-events-none)) {
   overflow: hidden !important;
+}
+
+/* Mobile GPU blur cap to keep swipes smooth while preserving the aesthetic */
+@media (max-width: 768px) {
+  .blur-3xl,
+  .blur-2xl {
+    filter: blur(24px);
+  }
+
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: blur(4px) !important;
+    backdrop-filter: blur(4px) !important;
+  }
+}
+
+/* Smooth page enter transition */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+button, a, [role="button"] {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -1,7 +1,11 @@
 import axios from "axios"
 
+const BASE_URL = import.meta.env.DEV
+  ? 'http://localhost:5000' // your local backend port
+  : 'https://cinnec.onrender.com';
+
 const api = axios.create({
-  baseURL: "https://cinnec.onrender.com",
+  baseURL: BASE_URL,
   withCredentials: true,
 });
 

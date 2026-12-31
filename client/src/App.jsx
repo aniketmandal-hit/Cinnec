@@ -10,13 +10,14 @@ import { WebScrollIndicator } from './components/WebScrollIndicator.jsx' // 🕷
 import { WebCursor } from './components/WebCursor.jsx'
 import Friends from './pages/Friends.jsx'
 import MyReviews from './pages/Review.jsx'
+import Feed from './pages/feed.jsx'
 
 const App = () => {
   const { isLoggedin, isDarkMode } = useContext(AppContent)
 
   return (
     /* 👑 Updated from bg-zinc-950 to true pitch bg-black for flawless dark mode integration */
-    <div className={`w-full min-h-screen flex flex-col m-0 p-0 overflow-x-hidden transition-colors duration-300 relative
+    <div className={`w-full min-h-screen flex flex-col m-0 p-0 overflow-x-clip transition-colors duration-300 relative
       ${isDarkMode ? 'bg-black text-white' : 'bg-slate-50 text-zinc-900'}`}
     >
       <ToastContainer />
@@ -38,6 +39,10 @@ const App = () => {
           <Route path = "/friends" element={isLoggedin ? <Friends/> : <Navigate to="/" />}/>
 
           <Route path = "/reviews" element={isLoggedin ? <MyReviews/> : <Navigate to="/" />}/>
+
+          <Route path = "/feed" element={isLoggedin ? <Feed/> : <Navigate to="/" />}/>
+
+          
 
         </Routes>
       </main>

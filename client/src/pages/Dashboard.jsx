@@ -106,19 +106,20 @@ const Dashboard = () => {
 
   return (
     <div
-      className={`w-full min-h-screen pb-24 flex flex-col m-0 p-0 relative transition-colors duration-300
+      className={`w-full min-h-screen pb-24 flex flex-col m-0 p-0 relative overflow-x-clip transition-colors duration-300
       ${isDarkMode ? 'bg-zinc-950 text-white' : 'bg-slate-50 text-zinc-900'}`}
     >
       <PagesButton />
 
       {/* HERO BANNER */}
       {!isSearching && featuredMovie && (
-        <div className="relative w-full h-[45vh] flex items-end overflow-hidden mb-6">
+        <div className="relative w-full h-[45vh] flex items-end overflow-hidden mb-6 bg-black">
           <div className="absolute inset-0">
             <img
-              src={`https://image.tmdb.org/t/p/original${featuredMovie.backdrop_path}`}
+              src={`https://image.tmdb.org/t/p/w1280${featuredMovie.backdrop_path}`}
               alt={featuredMovie.title}
-              className="w-full h-full object-cover filter brightness-50"
+              decoding="async"
+              className="w-full h-full object-cover opacity-50"
             />
             <div className={`absolute inset-0 bg-linear-to-t ${isDarkMode ? 'from-zinc-950' : 'from-slate-50'}`} />
           </div>
@@ -152,7 +153,7 @@ const Dashboard = () => {
               placeholder="Search movies or anime..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`w-full px-4 py-2 pl-9 rounded-xl text-xs outline-none border transition-all
+              className={`w-full px-4 py-2 pl-9 rounded-xl text-xs outline-none border transition-colors
                 ${
                   isDarkMode
                     ? 'bg-zinc-900/80 border-zinc-800 focus:border-red-600 text-white placeholder-zinc-500'
@@ -190,7 +191,7 @@ const Dashboard = () => {
                     <div
                       key={item.id}
                       onClick={() => handleCardClick(item)}
-                      className={`rounded-xl overflow-hidden aspect-2/3 relative group cursor-pointer border transform transition-all duration-500 hover:scale-102 hover:-translate-y-1
+                      className={`rounded-xl overflow-hidden aspect-2/3 relative group cursor-pointer border transition-transform duration-300 hover:scale-102 hover:-translate-y-1 [content-visibility:auto]
                         ${
                           isDarkMode
                             ? 'bg-zinc-900/40 border-zinc-800/60 hover:border-zinc-700'
@@ -198,12 +199,13 @@ const Dashboard = () => {
                         }`}
                     >
                       <img
-                        src={`https://image.tmdb.org/t/p/w500${item.poster_path}`}
+                        src={`https://image.tmdb.org/t/p/w342${item.poster_path}`}
                         alt={item.title || item.name}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:brightness-90 transition-all"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
                       />
-                      <div className="absolute top-2 right-2 bg-black/70 backdrop-blur-md px-1.5 py-0.5 rounded text-[9px] font-black text-amber-400">
+                      <div className="absolute top-2 right-2 bg-black/80 px-1.5 py-0.5 rounded text-[9px] font-black text-amber-400">
                         ★ {item.vote_average ? item.vote_average.toFixed(1) : '0.0'}
                       </div>
                       <div className="absolute bottom-0 left-0 w-full p-2 bg-linear-to-t from-black via-black/80 to-transparent text-white text-[11px] truncate font-bold opacity-0 group-hover:opacity-100 transition-opacity">

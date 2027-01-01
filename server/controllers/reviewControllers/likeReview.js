@@ -7,7 +7,7 @@ export const likeReview = async (req, res) => {
         return res.json({success: false, message: "No user found"})
     }
     if(!reviewId){
-        return res.json({succcess: false, message: "No review found"})
+        return res.json({success: false, message: "No review found"})
     }
     try {
         const review = await reviewModel.findById(reviewId)
